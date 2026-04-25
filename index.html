@@ -42,7 +42,7 @@
 
 
 
-    function submitForm() {
+ /*   function submitForm() {
 
       const data = {
 
@@ -76,7 +76,38 @@
 
       });
 
-    }
+    }  */
+
+
+   function submitForm() {
+
+  const data = {
+
+    deceasedName: document.getElementById("name").value,
+
+    details: document.getElementById("details").value
+
+  };
+
+
+
+  // Send data to Salesforce (LWC)
+
+  window.parent.postMessage(
+
+    {
+
+      type: "SUBMIT_DEATH",
+
+      payload: data
+
+    },
+
+    "*"
+
+  );
+
+}
 
   </script>
 
