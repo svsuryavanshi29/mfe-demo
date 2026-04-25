@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+  <title>MFE Demo</title>
+
+</head>
+
+<body>
+
+  <h2>Report a Death (MFE)</h2>
+
+
+
+  <input id="name" placeholder="Deceased Name" />
+
+  <br><br>
+
+
+
+  <textarea id="details" placeholder="Details"></textarea>
+
+  <br><br>
+
+
+
+  <button onclick="submitForm()">Submit</button>
+
+
+
+  <script>
+
+    // Receive data from Salesforce
+
+    window.addEventListener("message", (event) => {
+
+      console.log("Received from Salesforce:", event.data);
+
+    });
+
+
+
+    function submitForm() {
+
+      const data = {
+
+        deceasedName: document.getElementById("name").value,
+
+        details: document.getElementById("details").value
+
+      };
+
+
+
+      fetch("https://cool-santosh-dev-ed.develop.my.salesforce.com/services/apexrest/report-death", {
+
+        method: "POST",
+
+        headers: {
+
+          "Content-Type": "application/json"
+
+        },
+
+        body: JSON.stringify(data)
+
+      })
+
+      .then(res => res.json())
+
+      .then(result => {
+
+        window.parent.postMessage(result, "*");
+
+      });
+
+    }
+
+  </script>
+
+</body>
+
+</html>
